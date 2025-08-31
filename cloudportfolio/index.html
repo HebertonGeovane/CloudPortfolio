@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudPortfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Orbitron', sans-serif; }
+
+    /* Animações customizadas */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .fade-in-left { opacity: 0; }
+    .fade-in-right { opacity: 0; }
+    .fade-in-left.show { animation: fadeInLeft 1s ease forwards; }
+    .fade-in-right.show { animation: fadeInRight 1s ease forwards; }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+
+<!-- Header -->
+<header class="bg-gray-950 text-gray-300 sticky top-0 z-50 shadow-lg">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+      CloudPortfolio
+    </div>
+    <!-- Menu Desktop -->
+    <nav class="hidden md:flex space-x-6">
+      <a href="#home" class="hover:text-cyan-400 transition-colors duration-300">Início</a>
+      <a href="#about" class="hover:text-cyan-400 transition-colors duration-300">Sobre</a>
+      <a href="#skills" class="hover:text-cyan-400 transition-colors duration-300">Habilidades</a>
+      <a href="#projects" class="hover:text-cyan-400 transition-colors duration-300">Projetos</a>
+      <a href="#experience" class="hover:text-cyan-400 transition-colors duration-300">Experiência</a>
+      <a href="#contact" class="hover:text-cyan-400 transition-colors duration-300">Contato</a>
+    </nav>
+    <!-- Botão Mobile -->
+    <button class="md:hidden focus:outline-none" id="menu-toggle">
+      <i class="fas fa-bars text-2xl text-cyan-400"></i>
+    </button>
+  </div>
+  <!-- Menu Mobile -->
+  <div class="md:hidden hidden bg-gray-900 w-full py-4 px-6 border-t border-gray-700" id="mobile-menu">
+    <div class="flex flex-col space-y-3">
+      <a href="#home" class="hover:text-cyan-400 transition-colors duration-300">Início</a>
+      <a href="#about" class="hover:text-cyan-400 transition-colors duration-300">Sobre</a>
+      <a href="#skills" class="hover:text-cyan-400 transition-colors duration-300">Habilidades</a>
+      <a href="#projects" class="hover:text-cyan-400 transition-colors duration-300">Laboratórios</a>
+      <a href="#experience" class="hover:text-cyan-400 transition-colors duration-300">Experiência</a>
+      <a href="#contact" class="hover:text-cyan-400 transition-colors duration-300">Contato</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative text-center py-32 bg-gray-900 overflow-hidden">
+
+  <div class="container mx-auto px-6 relative z-10">
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-cyan-400 mb-6 font-poppins drop-shadow-xl">
+      Olá, eu sou Heberton Geovane
+    </h1>
+    <h2 class="text-2xl md:text-3xl lg:text-5xl text-purple-400 font-semibold mb-10 font-poppins drop-shadow-md">
+      Tech Lead de Nuvem & AWS Technical Trainer
+    </h2>
+    <p class="max-w-4xl mx-auto text-xl md:text-2xl lg:text-3xl text-gray-300 mb-14 leading-relaxed font-light">
+      Como <span class="text-purple-400 font-medium">Tech Lead de Nuvem</span>, lidero equipes técnicas, desenvolvo projetos práticos e preparo alunos e times para certificações e desafios reais de mercado.
+    </p>
+
+    <!-- Botões -->
+    <div class="flex justify-center space-x-6 mt-10">
+      <a href="#contact" class="bg-cyan-500 text-gray-900 px-10 py-5 text-xl rounded-lg font-semibold hover:bg-cyan-400 transition">Contate-me</a>
+      <a href="#projects" class="border border-cyan-500 px-10 py-5 text-xl rounded-lg font-semibold hover:bg-cyan-500 hover:text-gray-900 transition">Ver Projetos</a>
+    </div>
+  </div>
+
+  <!-- Ícones de Serviços AWS -->
+  <div class="flex justify-center gap-12 mt-20">
+    <div class="flex flex-col items-center transform translate-y-4">
+      <img src="src/img/ec2.jpg" alt="EC2" class="w-24 h-24 mb-3 hover:scale-110 transition">
+      <p class="text-gray-200 font-medium text-lg">EC2</p>
+    </div>
+    <div class="flex flex-col items-center transform -translate-y-4">
+      <img src="src/img/vpc.png" alt="VPC" class="w-24 h-24 mb-3 hover:scale-110 transition">
+      <p class="text-gray-200 font-medium text-lg">VPC</p>
+    </div>
+    <div class="flex flex-col items-center transform translate-y-4">
+      <img src="src/img/s3.png" alt="S3" class="w-24 h-24 mb-3 hover:scale-110 transition">
+      <p class="text-gray-200 font-medium text-lg">S3</p>
+    </div>
+    <div class="flex flex-col items-center transform -translate-y-4">
+      <img src="src/img/rds.jpg" alt="RDS" class="w-24 h-24 mb-3 hover:scale-110 transition">
+      <p class="text-gray-200 font-medium text-lg">RDS</p>
+    </div>
+    <div class="flex flex-col items-center transform translate-y-4">
+      <img src="src/img/iam.png" alt="IAM" class="w-24 h-24 mb-3 hover:scale-110 transition">
+      <p class="text-gray-200 font-medium text-lg">IAM</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+    
+    <!-- Foto de Perfil -->
+    <div class="md:w-1/3 fade-in-left flex justify-center">
+      <img 
+        src="src/img/imagem.jpeg" 
+        alt="Heberton Geovane" 
+        class="rounded-full border-4 border-cyan-500 shadow-2xl w-64 h-64 object-cover"
+      >
+    </div>
+
+    <!-- Texto -->
+    <div class="md:w-2/3 fade-in-right text-center md:text-left">
+      <h3 class="text-6xl font-bold text-cyan-400 mb-6 font-poppins">
+        AWS Technical Trainer
+      </h3>
+      <p class="text-gray-300 mb-8 leading-relaxed font-light text-lg max-w-2xl">
+        Atuo como <span class="text-cyan-400 font-medium">AWS Technical Trainer</span>, 
+        capacitando profissionais em <span class="text-purple-400">Cloud Computing</span> 
+        com foco em arquiteturas escaláveis e automação de infraestrutura na AWS. 
+        Meu compromisso é com aprendizado contínuo, mentoria técnica e boas práticas de mercado.
+      </p>
+
+      <a 
+        href="src/Curriculo.pdf" 
+        download 
+        class="bg-gradient-to-r from-purple-600 to-cyan-500 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:opacity-90 transition"
+      >
+        📄 Download CV
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-cyan-400">Minhas Habilidades</h2>
+    
+    <!-- Cloud & DevOps -->
+    <div class="mb-16 fade-in-left">
+      <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">Cloud & DevOps</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+        
+        <a href="#" target="_blank"
+           class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-aws text-4xl text-orange-400 mb-3"></i>
+          <span class="font-medium text-gray-200">AWS</span>
+        </a>
+
+        <a href="#" ltw1target="_blank"
+           class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-linux text-4xl text-gray-300 mb-3"></i>
+          <span class="font-medium text-gray-200">Linux</span>
+        </a>
+
+        <a href="#" target="_blank"
+           class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-docker text-4xl text-blue-400 mb-3"></i>
+          <span class="font-medium text-gray-200">Docker</span>
+        </a>
+
+        <a href="#" target="_blank"
+           class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fas fa-code text-4xl text-indigo-400 mb-3"></i>
+          <span class="font-medium text-gray-200">Terraform</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Versionamento & CI/CD -->
+    <div class="mb-16 fade-in-right">
+      <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">Versionamento & CI/CD</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-git-alt text-4xl text-red-500 mb-3"></i>
+          <span class="font-medium text-gray-200">Git</span>
+        </div>
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-github text-4xl text-gray-200 mb-3"></i>
+          <span class="font-medium text-gray-200">GitHub</span>
+        </div>
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fas fa-cogs text-4xl text-blue-400 mb-3"></i>
+          <span class="font-medium text-gray-200">GitHub Actions</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Frontend -->
+    <div class="mb-16 fade-in-left">
+      <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">Frontend</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-html5 text-4xl text-orange-500 mb-3"></i>
+          <span class="font-medium text-gray-200">HTML</span>
+        </div>
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-css3-alt text-4xl text-blue-500 mb-3"></i>
+          <span class="font-medium text-gray-200">CSS</span>
+        </div>
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-js-square text-4xl text-yellow-400 mb-3"></i>
+          <span class="font-medium text-gray-200">JavaScript</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Backend & Linguagens -->
+    <div class="mb-16 fade-in-right">
+      <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">Backend & Linguagens</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fab fa-python text-4xl text-green-400 mb-3"></i>
+          <span class="font-medium text-gray-200">Python</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Ferramentas -->
+    <div class="fade-in-left">
+      <h3 class="text-xl font-semibold mb-6 text-center text-purple-400">Ferramentas</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <div class="tech-icon bg-gray-800 border border-cyan-500 p-6 rounded-xl shadow-lg flex flex-col items-center hover:shadow-cyan-500/50 hover:scale-105 transition transform">
+          <i class="fas fa-code text-4xl text-indigo-400 mb-3"></i>
+          <span class="font-medium text-gray-200">VS Code</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-cyan-400">Projetos</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Projeto AWS -->
+      <div class="project-card bg-gray-800 border border-cyan-500 rounded-xl overflow-hidden shadow-lg hover:shadow-cyan-500/40 transition transform hover:scale-105 fade-in-up">
+        <div class="h-48 bg-gray-700 flex items-center justify-center">
+          <i class="fab fa-aws text-6xl text-orange-400"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">
+            <a href="https://github.com/HebertonGeovane/TechStore2" target="_blank" class="text-cyan-400 hover:text-cyan-300">
+              TechStore | Projeto Final AWS re/Start
+            </a>
+          </h3>
+          <p class="text-gray-300 mb-4">
+            
+TechStore é uma cadeia fictícia de lojas voltadas para o comércio de tecnologia. Como parte dessa cadeia, temos a TechShop, um e-commerce moderno que oferece produtos eletrônicos com entrega rápida e segura.
+
+Este projeto foi desenvolvido com o objetivo de aplicar os conhecimentos adquiridos ao longo do curso AWS re/Start, simulando um cenário real de implantação de uma aplicação web escalável, segura e altamente disponível na AWS.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Projeto Docker -->
+      <div class="project-card bg-gray-800 border border-cyan-500 rounded-xl overflow-hidden shadow-lg hover:shadow-cyan-500/40 transition transform hover:scale-105 fade-in-up">
+        <div class="h-48 bg-gray-700 flex items-center justify-center">
+          <i class="fab fa-react text-6xl text-blue-400"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">
+            <a href="https://github.com/HebertonGeovane/Desafio-03_Semana-12_TIRex_HebertonGeovane." target="_blank" class="text-cyan-400 hover:text-cyan-300">
+              Projeto React
+            </a>
+          </h3>
+          <p class="text-gray-300 mb-4">
+            Furniro - Furniture Store
+            Furniro é uma aplicação web para uma loja de móveis, desenvolvida com React, TypeScript e estilizada com Tailwind CSS. O projeto simula um banco de dados usando db.json para gerenciar produtos e inclui recursos como carrinho de compras, paginação, formulários de compra e contato, além de integração com a AWS para hospedagem e armazenamento de imagens. O site será hospedado em uma instância AWS EC2, com imagens armazenadas em um bucket S3.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Projeto Terraform -->
+      <div class="project-card bg-gray-800 border border-cyan-500 rounded-xl overflow-hidden shadow-lg hover:shadow-cyan-500/40 transition transform hover:scale-105 fade-in-up">
+        <div class="h-48 bg-gray-700 flex items-center justify-center">
+          <i class="fas fa-network-wired text-6xl text-purple-400"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">
+            <a href="https://github.com/HebertonGeovane/Projeto-Terraform-AWS-IaC" target="_blank" class="text-cyan-400 hover:text-cyan-300">
+              Projeto Terraform AWS IaC
+            </a>
+          </h3>
+          <p class="text-gray-300 mb-4">
+            
+Projeto com objetivo provisionar uma Infraestrutura completa AWS utilizando Terraform. A arquitetura inclui uma VPC personalizada com Sub-Redes públicas e privadas, um Balanceador de Carga, Instâncias EC2, um Banco de Dados RDS, um Grupo de Segurança e integrações com o SNS para notificações.
+          </p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="py-20 bg-gray-900">
+  <div class="container mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-center mb-16 text-cyan-400 font-poppins">
+      Experiência Profissional
+    </h2>
+    
+    <div class="max-w-4xl mx-auto space-y-12">
+      <!-- Timeline Item 1 -->
+      <div class="relative timeline-item pl-16">
+        <div class="absolute left-0 top-0 w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-white shadow-lg">
+          <i class="fas fa-cloud text-xl"></i>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700 hover:border-cyan-500 transition">
+          <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+            <h3 class="text-2xl font-bold text-gray-100">Tech Lead de Nuvem</h3>
+            <span class="bg-cyan-100 text-cyan-900 px-4 py-1 rounded-full text-sm font-semibold">
+              2025 - Presente
+            </span>
+          </div>
+          <h4 class="text-xl font-semibold text-purple-400 mb-4">Campinho Digital</h4>
+          <p class="text-gray-300 mb-6 leading-relaxed text-lg">
+            <strong>Tech Lead | AWS re/Start</strong><br>
+            Atualmente atuo como Tech Lead de Nuvem no programa AWS re/Start, coordenando equipes de instrutores e garantindo a qualidade técnica e pedagógica da formação em Cloud Computing. Minhas principais responsabilidades incluem:
+          </p>
+          <ul class="list-disc list-inside text-gray-300 space-y-2 text-lg">
+            <li><span class="text-cyan-400 font-semibold">Coordenação de Instrutores:</span> Liderança técnica e suporte a times de instrutores, assegurando a consistência na entrega dos conteúdos.</li>
+            <li><span class="text-cyan-400 font-semibold">Projetos Práticos:</span> Implantação de aplicações reais utilizando serviços AWS como EC2, S3, Lambda, RDS, IAM.</li>
+            <li><span class="text-cyan-400 font-semibold">Preparação para Certificação:</span> Simulados do exame AWS Cloud Practitioner e sessões de revisão intensiva.</li>
+            <li><span class="text-cyan-400 font-semibold">Mentoria Técnica:</span> Acompanhamento contínuo com laboratórios práticos e knowledge checks.</li>
+            <li><span class="text-cyan-400 font-semibold">Empregabilidade:</span> Apoio no desenvolvimento de soft skills e preparação para entrevistas técnicas.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Timeline Item 2 -->
+      <div class="relative timeline-item pl-16">
+        <div class="absolute left-0 top-0 w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-white shadow-lg">
+          <i class="fab fa-react text-xl"></i>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700 hover:border-cyan-500 transition">
+          <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4">
+            <h3 class="text-2xl font-bold text-gray-100">Front-end Development (React)</h3>
+            <span class="bg-cyan-100 text-cyan-900 px-4 py-1 rounded-full text-sm font-semibold">
+              2024 - 2025
+            </span>
+          </div>
+          <h4 class="text-xl font-semibold text-purple-400 mb-4">Compass Uol</h4>
+          <p class="text-gray-300 mb-6 leading-relaxed text-lg">
+            Durante o estágio na Compass Uol, atuei no desenvolvimento front-end utilizando 
+            <strong class="text-cyan-400">React, Tailwind, HTML, CSS e JavaScript</strong>, além de participar de três desafios técnicos apresentados à empresa. 
+            Trabalhei em ambiente ágil (Scrum), fortalecendo habilidades de comunicação, colaboração e entrega em sprints.
+          </p>
+          <p class="text-gray-300 leading-relaxed text-lg">
+            Também tive experiência prática com <strong class="text-cyan-400">AWS Cloud e Machine Learning</strong>, ampliando a visão em tecnologias emergentes. 
+            O estágio foi concluído com a certificação <strong class="text-purple-400">AWS AI Practitioner</strong>, validando conhecimento em IA na nuvem.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Certifications Section -->
+<section class="py-16 bg-gray-900">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-cyan-400">Certificações</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+      
+      <!-- AWS Cloud Practitioner -->
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7110650848774402048/" target="_blank"
+        class="transform transition hover:scale-110 hover:shadow-cyan-500/50 hover:shadow-lg rounded-xl relative">
+        <!-- Contêiner com fundo branco atrás da imagem -->
+        <div class="absolute inset-8 bg-white opacity-90 rounded-lg"></div>
+        <!-- Imagem -->
+        <img src="src/img/cloud-practitioner.png" alt="AWS Cloud Practitioner" class="w-40 rounded-lg relative z-10">
+      </a>
+      
+      <!-- AWS Solutions Architect Associate -->
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7313500578481946625/" target="_blank"
+        class="transform transition hover:scale-110 hover:shadow-cyan-500/50 hover:shadow-lg rounded-xl relative">
+        <!-- Contêiner com fundo branco atrás da imagem -->
+        <div class="absolute inset-8 bg-white opacity-90 rounded-lg"></div>
+        <!-- Imagem -->
+        <img src="src/img/solutions-architect.png" alt="AWS Cloud Practitioner" class="w-40 rounded-lg relative z-10">
+      </a>
+      
+      <!-- AWS AI Practitioner -->
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7315849102972411904/" target="_blank"
+        class="transform transition hover:scale-110 hover:shadow-cyan-500/50 hover:shadow-lg rounded-xl relative">
+        <!-- Contêiner com fundo branco atrás da imagem -->
+        <div class="absolute inset-8 bg-white opacity-90 rounded-lg"></div>
+        <!-- Imagem -->
+        <img src="src/img/ia-practitioner.png" alt="AWS Cloud Practitioner" class="w-40 rounded-lg relative z-10">
+      </a>
+      
+      <!-- AWS Developer Associate -->
+       <a href="https://www.linkedin.com/feed/update/urn:li:activity:7320752063263465475/" target="_blank"
+        class="transform transition hover:scale-110 hover:shadow-cyan-500/50 hover:shadow-lg rounded-xl relative">
+        <!-- Contêiner com fundo branco atrás da imagem -->
+        <div class="absolute inset-8 bg-white opacity-90 rounded-lg"></div>
+        <!-- Imagem -->
+        <img src="src/img/developer-associate.png" alt="AWS Cloud Practitioner" class="w-40 rounded-lg relative z-10">
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section --> 
+<section id="contact" class="py-20 gradient-bg text-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12 font-poppins">Entre em Contato</h2>
+        
+        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="lg:w-1/2">
+                <h3 class="text-2xl font-semibold mb-6 font-poppins">Vamos conversar sobre seu projeto</h3>
+                <p class="mb-8 text-blue-100 font-poppins">
+                    Estou disponível para oportunidades freelance, consultorias e projetos desafiadores. 
+                </p>
+                
+                <div class="space-y-4 font-poppins">
+                    <div class="flex items-start">
+                        <div class="bg-cyan-600 p-3 rounded-full mr-4 flex items-center justify-center">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Email</h4>
+                            <p class="text-blue-200">heberton.geovane@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-cyan-600 p-3 rounded-full mr-4 flex items-center justify-center">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Telefone</h4>
+                            <p class="text-blue-200">+55 (88) 99750-4809</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="bg-cyan-600 p-3 rounded-full mr-4 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Localização</h4>
+                            <p class="text-blue-200">Ceará CE, Brasil</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 flex flex-col justify-center items-end space-y-4">
+                <a href="https://www.linkedin.com/in/heberton-geovane/" target="_blank" 
+                   class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-600 text-white transition transform hover:scale-110 hover:shadow-lg hover:shadow-cyan-400/50">
+                    <i class="fab fa-linkedin-in text-lg"></i>
+                </a>
+                <a href="https://github.com/HebertonGeovane" target="_blank" 
+                   class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-600 text-white transition transform hover:scale-110 hover:shadow-lg hover:shadow-cyan-400/50">
+                    <i class="fab fa-github text-lg"></i>
+                </a>
+                <a href="https://medium.com/@heberton.geovane" target="_blank" 
+                   class="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-600 text-white transition transform hover:scale-110 hover:shadow-lg hover:shadow-cyan-400/50">
+                    <i class="fab fa-medium text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-950 text-gray-300 py-8">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center font-poppins">
+      
+      <!-- Logo -->
+      <div class="text-2xl font-bold mb-4 md:mb-0 tracking-wide bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+        CloudPortfolio
+      </div>
+      
+      <!-- Copyright -->
+      <div class="text-base text-blue-200 opacity-80">
+        © 2025 <span class="font-medium text-white">Heberton Geovane</span>.  
+        Todos os direitos reservados.
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <script>
+    // Mobile menu
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // IntersectionObserver para animar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
